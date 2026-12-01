@@ -67,7 +67,17 @@ I will answer there.
 
 ## License
 
-[PolyForm Noncommercial 1.0.0](LICENSE). Personal and noncommercial use of this page is allowed; commercial use is
-not. For anything else, open an issue. Copyright notice: [NOTICE](NOTICE).
+[PolyForm Noncommercial 1.0.0](LICENSE), unmodified from the
+[official text](https://polyformproject.org/licenses/noncommercial/1.0.0). It applies to every file in this
+repository: the page, the video, the animation and the logo. Personal and other noncommercial use is allowed, as the
+license defines it; commercial use is not. For anything else, open an issue.
+
+Copyright notice: [NOTICE](NOTICE). GitHub labels this license "Other" because it does not recognize PolyForm
+licenses; the text in `LICENSE` is the one that counts.
+
+The Affidavit tool itself is not part of this repository and is not licensed by it.
+
+Third-party material: the page loads the fonts Anton, Archivo and IBM Plex Mono (SIL Open Font License 1.1) from
+Google Fonts, and the badges above come from shields.io. Neither is distributed here.
 
 <p align="center"><sub>Made by Sajjad Shahali Ramsheh</sub></p>
