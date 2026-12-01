@@ -41,7 +41,7 @@ A claim that matches nothing is called out instead of repeated as fact.
 ## See it
 
 - **Story page:** <https://sajjad-shahali.github.io/affidavit-research-memory-showcase/> (scroll through it)
-- **Video:** [`media/affidavit-demo.mp4`](media/affidavit-demo.mp4), about one minute, no sound
+- **Video:** [`media/affidavit-demo.mp4`](media/affidavit-demo.mp4), about a minute and a half, no sound
 - **Offline:** open [`index.html`](index.html) in any browser
 
 ## Status
