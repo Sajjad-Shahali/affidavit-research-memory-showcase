@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Affidavit logo: a shield with a check mark">
+  <title>Affidavit</title>
+  <rect x="4" y="4" width="152" height="152" rx="22" fill="#2430ff"/>
+  <path d="M80 22 L128 40 V76 C128 107 108 128 80 140 C52 128 32 107 32 76 V40 Z" fill="#e4ff3a" stroke="#121110" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M80 22 L128 40 V76 C128 107 108 128 80 140 Z" fill="#ff4a1c" opacity=".16"/>
+  <path d="M55 80 L73 98 L107 60" fill="none" stroke="#121110" stroke-width="12" stroke-linecap="square" stroke-linejoin="miter"/>
+  <g fill="#121110"><rect x="49" y="112" width="22" height="5"/><rect x="89" y="112" width="22" height="5"/></g>
+</svg>
