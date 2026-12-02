@@ -21,22 +21,86 @@
   <sub>Click the animation for the full video (MP4). All names and numbers in it are invented demo data.</sub>
 </p>
 
+<p align="center">
+  <a href="#the-story">The story</a> ·
+  <a href="#does-it-help">Does it help?</a> ·
+  <a href="#see-it">See it</a> ·
+  <a href="#status">Status</a> ·
+  <a href="#contributing">Contributing</a> ·
+  <a href="#license">License</a>
+</p>
+
 ---
 
-## The idea
+## The story
 
-Coding agents write hundreds of reports. Weeks later, one of them is asked "what was the accuracy?" and answers
-with a number that sounds sure, and might be made up.
+### 1. The problem
 
-**Affidavit makes the agent show its source.** Every number comes back with the file and line that states it.
-A claim that matches nothing is called out instead of repeated as fact.
+Coding agents write reports faster than anyone can read them: experiments, backtests, audits. A few weeks later
+there are hundreds of files, and nobody remembers which one said what.
 
-| You ask | You get |
-|---|---|
-| "Is retriever-A accuracy 0.71?" | **SUPPORTED**, with the line it came from |
-| "Is it 0.90?" | **CONTRADICTED**, with what the report really says |
-| "What about retriever-C?" | **NOT_FOUND**: no evidence, which is different from "never happened" |
-| "Is it still 0.71?" | The old value is **superseded** by the newer report |
+Then someone asks an agent, "what was the accuracy?" It answers at once, and it sounds sure. The number might come
+from an old report. It might come from nowhere. In a chat window, a fact and a guess look exactly the same.
+
+The usual fixes both hurt. Searching finds lines but not meaning. Making the agent read everything is slow and
+expensive, and it still guesses when the answer is not there.
+
+### 2. The idea
+
+Treat every number like testimony: it must say where it came from.
+
+Affidavit keeps a memory of your reports in which every number is stored together with the file, the line and the
+exact words it was taken from. **No source, no answer.** The agent has to show its proof, and you can open the
+line and check.
+
+### 3. How it feels to use
+
+1. **It reads your reports.** Your files are only read, never edited.
+2. **It takes each number with its proof.** For example: "retriever-A accuracy 0.71, in this file, on line 7,
+   quoted word for word".
+3. **Nothing gets in without proof.** A value that a reader suggests must be found in the report, word for word.
+   If it is not there, it is thrown away. If it is uncertain, it is set aside and never used as evidence.
+4. **Then you just ask.** The agent checks before it speaks:
+
+   | You ask | You get |
+   |---|---|
+   | "Is retriever-A accuracy 0.71?" | **SUPPORTED**, with the line it came from |
+   | "Is it 0.90?" | **CONTRADICTED**, with what the report really says |
+   | "What about retriever-C?" | **NOT_FOUND**: no evidence, which is different from "it never happened" |
+   | "Is it still 0.71?" | The old value is **superseded** by the newer report |
+
+   You can also ask for the best value, how something changed over time, which reports disagree, or which risks
+   and decisions were written down. Each answer comes with its source.
+5. **The story changes, and the memory follows.** When a newer report arrives, its value takes over and the old one
+   stays in history, marked as superseded. If the newer report is deleted, the earlier value is current again.
+6. **Disagreements are flagged, fairly.** Two reports that answer the same question under the same conditions but
+   disagree are shown as a conflict for you to resolve. If the conditions differ, for example different fees,
+   they are not compared, because that is not a disagreement.
+7. **It keeps up by itself.** Drop a new report in your folder and nobody has to ask for it to be picked up.
+8. **It stays yours.** Everything runs on your own computer, and nothing leaves it by default. A cloud model is only
+   used if you switch one on, and then text is redacted first and a spending cap applies.
+
+### 4. Does it help? <a id="does-it-help"></a>
+
+A test on **invented** reports and 158 invented questions, with known answers:
+
+| | Typical amount read per question | Answers right |
+|---|---|---|
+| Text search only | n/a | 78% |
+| Grep | about 600 tokens | 86% |
+| Read everything | about 6,500 tokens | 91% |
+| **Affidavit** | **about 260 tokens** | **100%** |
+
+In the same test, 50 of 50 claims were checked correctly and none was wrongly marked SUPPORTED.
+
+**Read this with care.** The invented reports were written in the formats the tool reads, so these numbers are a
+ceiling, not a forecast for your reports. How often it misses or misreads results on real reports has **not been
+measured yet**.
+
+### 5. Who it is for
+
+People whose agents write piles of reports: machine-learning experiments, backtests, audits, or any folder of
+Markdown reports they would like to be able to trust.
 
 ## See it
 
@@ -50,6 +114,7 @@ A claim that matches nothing is called out instead of repeated as fact.
 |---|---|
 | Stage | Private beta, advisory only: the source report is always the authority |
 | Accuracy | How often it misses or misreads results on real reports has **not been measured** |
+| Agents | Shown working with Claude Code. Codex has not been demonstrated |
 | Platform | Windows so far |
 | Code | Not published. This repository holds only the story page |
 
