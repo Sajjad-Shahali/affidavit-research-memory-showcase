@@ -97,6 +97,28 @@ In the same test, 50 of 50 claims were checked correctly and none was wrongly ma
 ceiling, not a forecast for your reports. How often it misses or misreads results on real reports has **not been
 measured yet**.
 
+#### Round 2: four more abilities, measured stage by stage
+
+Four jobs were each started from a naive baseline, split into stages and improved one stage at a time, using ideas from the
+research literature (retrieve-then-verify claim checking, cheap-first cascades, content-based matching of document versions).
+Figures below are from the split with wording the system was never tuned on. The test reports are again **invented**.
+
+| Job | Naive start | After the stages |
+|---|---|---|
+| Find decisions, risks and outcomes written in prose (F1) | 0.00 | 0.98 |
+| Check a claim written in words (accuracy) | 0.69 | 0.93 with a local model; 0.86 with a cheaper cascade |
+| Know which newer report replaces which (F1) | 0.53 | 1.00 |
+| Flag real contradictions between reports (F1) | 0.39 | 0.86 |
+
+Costs and limits: the model-based steps spend tokens and time; the cascade saves about 37% of both but misses reworded
+evidence. One of my own test-data bugs made a stage look worse than it was until round 2 caught it. None of this has been
+measured on real reports yet.
+
+<p align="center">
+  <a href="media/affidavit-round2.mp4"><img src="media/affidavit-round2.gif" alt="Animated bars: naive baseline against each improved stage" width="720"></a>
+  <br><sub>Round 2 results video (51 s, no sound). Interactive version: <a href="https://sajjad-shahali.github.io/affidavit-research-memory-showcase/improvements.html">improvements page</a>.</sub>
+</p>
+
 ### 5. Who it is for
 
 People whose agents write piles of reports: machine-learning experiments, backtests, audits, or any folder of
@@ -106,6 +128,8 @@ Markdown reports they would like to be able to trust.
 
 - **Story page:** <https://sajjad-shahali.github.io/affidavit-research-memory-showcase/> (scroll through it)
 - **Video:** [`media/affidavit-demo.mp4`](media/affidavit-demo.mp4), about a minute and a half, no sound
+- **Improvements page:** <https://sajjad-shahali.github.io/affidavit-research-memory-showcase/improvements.html> (switch split and round)
+- **Round 2 video:** [`media/affidavit-round2.mp4`](media/affidavit-round2.mp4), 51 seconds, no sound
 - **Offline:** open [`index.html`](index.html) in any browser
 
 ## Status
