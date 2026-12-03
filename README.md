@@ -18,7 +18,7 @@
 <p align="center">
   <a href="media/affidavit-demo.mp4"><img src="media/affidavit-demo.gif" alt="Animated walkthrough: from an agent's unsourced number to a cited, checked answer" width="760"></a>
   <br>
-  <sub>Click the animation for the full video (MP4). All names and numbers in it are invented demo data.</sub>
+  <sub>Click the animation for the full video (MP4, 2 min 20 s: the story, then part 2 on how it was improved). All names and numbers in it are invented demo data.</sub>
 </p>
 
 <p align="center">
@@ -127,7 +127,7 @@ Markdown reports they would like to be able to trust.
 ## See it
 
 - **Story page:** <https://sajjad-shahali.github.io/affidavit-research-memory-showcase/> (scroll through it)
-- **Video:** [`media/affidavit-demo.mp4`](media/affidavit-demo.mp4), about a minute and a half, no sound
+- **Video:** [`media/affidavit-demo.mp4`](media/affidavit-demo.mp4), 2 min 20 s, no sound: part 1 is the story, part 2 the staged improvements
 - **Improvements page:** <https://sajjad-shahali.github.io/affidavit-research-memory-showcase/improvements.html> (switch split and round)
 - **Round 2 video:** [`media/affidavit-round2.mp4`](media/affidavit-round2.mp4), 51 seconds, no sound
 - **Offline:** open [`index.html`](index.html) in any browser
